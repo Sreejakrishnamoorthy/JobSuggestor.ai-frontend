@@ -27,7 +27,7 @@ if (storedCareer) {
   const sendToLLM = async (prompt) => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/generate", {
+      const res = await fetch("http://localhost:5000/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -38,6 +38,7 @@ if (storedCareer) {
           experience: userData?.experience,
           jobRole: userData?.jobRole,
           query: prompt,
+          chatHistory:messages
         }),
       });
 
@@ -101,7 +102,7 @@ if (storedCareer) {
   }
 
   return (
-    <div className="flex justify-center items-center min-h-[80vh]">
+    <div className="flex justify-center items-center min-h-[85vh] mt-[60px] ">
       <AnimatePresence>
         {!chatActive && (
           <motion.button
@@ -110,7 +111,7 @@ if (storedCareer) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="px-8 py-4 bg-indigo-600 text-white text-lg font-semibold rounded-xl shadow-md hover:bg-indigo-700 transition"
+            className="px-8 py-4 bg-indigo-600 text-white text-lg font-semibold rounded-xl shadow-md hover:bg-indigo-700 transition "
           >
             Generate Career Suggestion
           </motion.button>
@@ -121,9 +122,9 @@ if (storedCareer) {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col w-full max-w-8xl h-[83vh] bg-white  shadow-xl border border-gray-200 overflow-hidden"
+          className="flex flex-col w-full max-w-6xl h-[83vh] bg-white  shadow-xl border border-gray-200 overflow-hidden "
         >
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-5 text-lg font-semibold">
+          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-5 text-lg font-semibold rounded-md">
             AI Career Assistant
           </div>
 
@@ -160,7 +161,7 @@ if (storedCareer) {
             <div ref={chatEndRef}></div>
           </div>
 
-          <div className="flex items-center border-t border-gray-200 p-3 bg-white">
+          <div className="flex items-center border-t border-gray-200 p-3 bg-white rounded-md">
             <input
               type="text"
               placeholder="Ask a follow-up question..."

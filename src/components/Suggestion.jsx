@@ -12,7 +12,7 @@ const Suggestion = () => {
   const [experience, setExperience] = useState("");
   const [years, setYears] = useState("");
   const [loading, setLoading] = useState(false);
-  const [userName, setUserName] = useState("Anonymous");
+  const [userName, setUserName] = useState("");
 
   const degrees = ["SSLC", "HSC", "Under Graduate", "Post Graduate", "Diploma", "Others"];
   const suggestion = ["Artificial Intelligence", "Git", "React.js", "Communication", "Java", "Spring Framework"];
@@ -22,7 +22,8 @@ const Suggestion = () => {
       const stored = localStorage.getItem("user");
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (parsed?.firstname) setUserName(parsed.firstname);
+        setUserName(parsed?.firstName || parsed?.fullName || "User");
+;
       }
     } catch (err) {
       console.error("Invalid user data in localStorage:", err);
@@ -58,7 +59,7 @@ const Suggestion = () => {
 
   try {
     setLoading(true);
-    const res = await fetch("http://localhost:5000/suggestion", {
+    const res = await fetch("http://localhost:5000/api/suggestions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
