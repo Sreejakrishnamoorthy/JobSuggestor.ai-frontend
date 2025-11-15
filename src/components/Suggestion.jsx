@@ -215,7 +215,7 @@ const Suggestion = () => {
           {step < 4 ? (
             <button onClick={handleNext} className="ml-auto bg-blue-600 text-white py-2 px-6 rounded-full hover:bg-blue-700 transition">Next →</button>
           ) : (
-            <button onClick={handleFinish} disabled={loading} className={`ml-auto bg-black text-white py-2 px-6 rounded-full transition ${loading ? "bg-gray-500 cursor-not-allowed" : "hover:bg-gray-800"}`}>{loading ? "Saving..." : "Finish"}</button>
+            <button onClick={handleFinish} disabled={loading} className={`ml-auto bg-blue-600 text-white py-2 px-6 rounded-full transition ${loading ? "bg-blue-700 cursor-not-allowed" : "hover:bg-blue-800"}`}>{loading ? "Saving..." : "Finish"}</button>
           )}
         </div>
       </motion.div>
