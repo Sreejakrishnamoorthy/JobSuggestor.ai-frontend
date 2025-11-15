@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Toaster, toast } from "react-hot-toast";
+import Cookies from "js-cookie";
 
 const Suggestion = () => {
   const [step, setStep] = useState(1);
@@ -19,7 +20,7 @@ const Suggestion = () => {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("user");
+      const stored = Cookies.get("user");
       if (stored) {
         const parsed = JSON.parse(stored);
         setUserName(parsed?.firstName || parsed?.fullName || "User");
@@ -70,8 +71,7 @@ const Suggestion = () => {
 
     if (!res.ok) return toast.error(data.error || "Failed to save data");
 
-    localStorage.setItem("careerProfile", JSON.stringify(payload));
-
+    Cookies.set("careerProfile", JSON.stringify(payload), { expires: 7 });
     toast.success("Suggestion saved successfully!");
     setTimeout(() => (window.location.href = "/chatbox"), 2000);
   } catch (err) {

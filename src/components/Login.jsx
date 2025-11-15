@@ -3,6 +3,8 @@ import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Toaster, toast } from "react-hot-toast";
+import Cookies from "js-cookie";
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +33,7 @@ const Login = () => {
         return;
       }
 
-      localStorage.setItem("user", JSON.stringify(data.user));
+      Cookies.set("user", JSON.stringify(data.user), { expires: 7 });
       toast.success("Login successful!");
       navigate("/suggestion");
     } catch (err) {

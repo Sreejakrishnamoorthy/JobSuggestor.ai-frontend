@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
-
+import Cookies from "js-cookie";
 const Chatbox = () => {
   const [userData, setUserData] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -10,15 +10,18 @@ const Chatbox = () => {
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
 
-  useEffect(() => {
-   const storedCareer = localStorage.getItem("careerProfile");
-if (storedCareer) {
-  setUserData(JSON.parse(storedCareer));
-} else {
-  console.warn("⚠️ No career profile found in localStorage");
-}
-
-  }, []);
+ useEffect(() => {
+  try {
+    const storedCareer = Cookies.get("careerProfile");
+    if (storedCareer) {
+      setUserData(JSON.parse(storedCareer));
+    } else {
+      console.warn("⚠️ No career profile found in cookies");
+    }
+  } catch (err) {
+    console.error("Invalid cookie JSON:", err);
+  }
+}, []);
 
   useEffect(() => {
     if (chatActive) chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -38,7 +41,7 @@ if (storedCareer) {
           experience: userData?.experience,
           jobRole: userData?.jobRole,
           query: prompt,
-          chatHistory:messages
+          chatHistory: messages,
         }),
       });
 
@@ -96,13 +99,16 @@ if (storedCareer) {
   if (!userData) {
     return (
       <div className="flex justify-center items-center min-h-[80vh] text-gray-700 text-lg">
-        ⚠️ Please <a href="/login" className="text-blue-600 underline ml-1">log in</a> to access the AI Career Assistant.
+        ⚠️ Please{" "}
+        <a href="/login" className="text-blue-600 underline ml-1">
+          log in
+        </a>{" "}
+        to access the AI Career Assistant.
       </div>
     );
   }
-
   return (
-    <div className="flex justify-center items-center min-h-[85vh] mt-[60px] ">
+    <div className="flex justify-center items-center min-h-[85vh] mt-[60px] gap-x-10">
       <AnimatePresence>
         {!chatActive && (
           <motion.button
@@ -111,23 +117,23 @@ if (storedCareer) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="px-8 py-4 bg-indigo-600 text-white text-lg font-semibold rounded-xl shadow-md hover:bg-indigo-700 transition "
+            className="px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-md hover:bg-blue-700 transition"
           >
             Generate Career Suggestion
           </motion.button>
         )}
       </AnimatePresence>
-
       {chatActive && (
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col w-full max-w-6xl h-[83vh] bg-white  shadow-xl border border-gray-200 overflow-hidden "
+          className="flex flex-col w-full max-w-7xl h-[83vh] bg-white shadow-xl border border-gray-200 overflow-hidden"
         >
+          {/* Header */}
           <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-5 text-lg font-semibold rounded-md">
             AI Career Assistant
           </div>
-
+          {/* Chat body */}
           <div className="flex-1 overflow-y-auto p-5 bg-gray-50 space-y-3">
             {messages.map((msg, idx) => (
               <motion.div
@@ -140,13 +146,19 @@ if (storedCareer) {
                 }`}
               >
                 <div
-                  className={`max-w-[80%] px-4 py-2 rounded-2xl text-sm whitespace-pre-wrap ${
+                  className={`max-w-[80%] px-4 py-2 rounded-2xl text-sm shadow-sm ${
                     msg.sender === "user"
                       ? "bg-blue-500 text-white rounded-br-none"
                       : "bg-gray-200 text-gray-900 rounded-bl-none"
                   }`}
+                  style={{
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-word",
+                    overflowWrap: "break-word",
+                    overflow: "hidden",
+                  }}
                 >
-                  <ReactMarkdown>{msg.text}</ReactMarkdown>
+                  <ReactMarkdown>{msg.text || ""}</ReactMarkdown>
                 </div>
               </motion.div>
             ))}
@@ -161,6 +173,7 @@ if (storedCareer) {
             <div ref={chatEndRef}></div>
           </div>
 
+          {/* Input area */}
           <div className="flex items-center border-t border-gray-200 p-3 bg-white rounded-md">
             <input
               type="text"

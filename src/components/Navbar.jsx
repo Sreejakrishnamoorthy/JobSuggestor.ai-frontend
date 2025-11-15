@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { User, LogOut } from "lucide-react";
+import Cookies from "js-cookie";
 
 export default function Navbar() {
   const [user, setUser] = useState(null);
@@ -9,18 +10,18 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const stored = localStorage.getItem("user");
-    if (stored) {
-      try {
-        setUser(JSON.parse(stored));
-      } catch {
-        setUser(null);
-      }
-    }
+    const stored = Cookies.get("user");
+if (stored) {
+  try {
+    setUser(JSON.parse(stored));
+  } catch {
+    setUser(null);
+  }
+}
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    Cookies.remove("user");
     setUser(null);
     navigate("/");
   };
