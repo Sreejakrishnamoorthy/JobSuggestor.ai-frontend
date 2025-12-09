@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-
-
 const Signup = () => {
   const [firstname, setFirstname] = useState("");
   const [lastname, setLastname] = useState("");
@@ -11,19 +9,15 @@ const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
   const navigate = useNavigate();
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
       setError("Passwords do not match!");
       return;
     }
-
     setError("");
     setLoading(true);
-
     try {
       const response = await fetch("http://localhost:5000/api/auth/signup", {
         method: "POST",
@@ -37,7 +31,6 @@ const Signup = () => {
       });
       const data = await response.json();
       setLoading(false);
-
       if (response.ok) {
         navigate("/login");
       } else {
@@ -49,7 +42,6 @@ const Signup = () => {
       setLoading(false);
     }
   };
-
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-hidden">
 
@@ -76,7 +68,6 @@ const Signup = () => {
           }}
         />
       ))}
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -129,9 +120,7 @@ const Signup = () => {
             className="w-full px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
             required
           />
-
           {error && <p className="text-red-500 text-center text-sm">{error}</p>}
-
           <button
             type="submit"
             disabled={loading}
@@ -150,10 +139,7 @@ const Signup = () => {
           </Link>
         </p>
       </motion.div>
-     
     </div>
-
   );
 };
-
 export default Signup;

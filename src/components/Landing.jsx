@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-
 export default function Landing() {
   const navigate = useNavigate();
-
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden z-0">
@@ -31,7 +29,6 @@ export default function Landing() {
           />
         ))}
       </div>
-
       <motion.div
         className="z-10 text-center px-6 max-w-3xl"
         initial={{ opacity: 0, y: 40 }}
